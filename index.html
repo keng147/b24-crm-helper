@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>B24 Growth Suite: Клиппер Авито, Скоринг hh.ru и Антислив Директ для Битрикс24</title>
+  <meta name="description" content="Браузерное расширение и модуль аналитики для Битрикс24: ручной клиппер чатов Авито без платного API, прескрининг резюме hh.ru и сверка Яндекс Директа с отказными лидами." />
+  <style>
+    :root {
+      --bg: #0F172A;
+      --light: #F8FAFC;
+      --accent: #2563EB;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--light);
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--accent);
+      padding: 18px 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+      text-decoration: none;
+    }
+    .brand span {
+      background: var(--accent);
+      color: var(--light);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-right: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+    }
+    .nav-links a:hover { border-bottom-color: var(--accent); }
+    .hero {
+      padding: 56px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.4vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+    }
+    .lead {
+      font-size: 18px;
+      max-width: 780px;
+      margin: 0 0 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--light);
+    }
+    .btn-outline {
+      background: var(--bg);
+      color: var(--light);
+      border-color: var(--light);
+    }
+    .section {
+      padding: 36px 0;
+    }
+    .section-title {
+      font-size: 26px;
+      margin: 0 0 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--light);
+      color: var(--bg);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+    .card p { margin: 0 0 12px; }
+    .card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .card li { margin-bottom: 8px; }
+    .pill-dark {
+      display: inline-block;
+      background: var(--bg);
+      color: var(--light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0;
+    }
+    .card-accent {
+      background: var(--accent);
+      color: var(--light);
+      border-color: var(--light);
+    }
+    .card-accent .price { color: var(--light); }
+    .card-accent .pill-dark {
+      background: var(--light);
+      color: var(--bg);
+    }
+    .safety-box {
+      border: 2px solid var(--light);
+      border-radius: 14px;
+      padding: 24px;
+      background: var(--bg);
+    }
+    footer {
+      border-top: 1px solid var(--accent);
+      padding: 28px 0 42px;
+      margin-top: 32px;
+      font-size: 14px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html"><span>B24</span>Growth Suite</a>
+      <nav class="nav-links">
+        <a href="#wedges">Модули</a>
+        <a href="#bridge">Двойной мост Б24</a>
+        <a href="#safety">Безопасность</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="./privacy.html">Политика конфиденциальности (152-ФЗ)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Chrome и Яндекс Браузер  |  100% локально (152-ФЗ)</div>
+      <h1>Клиппер чатов Авито, прескрининг hh.ru и Антислив Директ для Битрикс24</h1>
+      <p class="lead">
+        Рабочий инструмент собственника, РОПа, маркетолога и рекрутера в Битрикс24.
+        Переносите лиды из Авито и мессенджеров без платного API и риска бана,
+        проверяйте резюме до списания лимита hh.ru и находите скрытый слив бюджета Яндекс Директа на отказных лидах CRM.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#pricing">Начать 7 дней Pro бесплатно</a>
+        <a class="btn btn-outline" href="./privacy.html">Как защищены данные (152-ФЗ)</a>
+      </div>
+      <p>Автоматический 7-дневный полный Pro-триал включается при установке без привязки карты и без регистрации.</p>
+    </section>
+
+    <section class="section" id="wedges">
+      <h2 class="section-title">Два объединенных модуля для роста продаж и найма</h2>
+      <div class="grid-2">
+        <article class="card">
+          <span class="pill-dark">Клин 1: Аналитика b24-analytics</span>
+          <h3>Антислив Яндекс Директ x Битрикс24</h3>
+          <p>Яндекс Директ засчитывает любую заявку с сайта как «успешную конверсию», даже если в Битрикс24 все лиды ушли в отказ (Спам, Не тот город, Вакансии, Нет бюджета).</p>
+          <ul>
+            <li>Сверка поисковых запросов Директа (utm_term) с отказными лидами и сделками Битрикс24 с точностью Decimal.</li>
+            <li>Подсчет реального скрытого слива бюджета в рублях и выгрузка отчета XLSX / JSON.</li>
+            <li>Две безопасные корзины минус-слов: safe_negative_words (в Директ сразу) и review_candidates, со строгой защитой коммерческих сидов (protected_by_seeds).</li>
+            <li>Заменяет тяжелые системы сквозной аналитики за 25 000 руб./мес в задачах чистки отказного трафика.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="pill-dark">Клин 2: Браузерное расширение (MV3)</span>
+          <h3>Ручной клиппер Авито + Скоринг резюме hh.ru</h3>
+          <p>Ежедневный инструмент менеджера продаж и рекрутера прямо в боковой панели Chrome и Яндекс Браузера.</p>
+          <ul>
+            <li>Умный клиппер по выделению: выделите переписку в Авито, Telegram Web, WhatsApp Web или почте. Локально извлекает телефон (+7), имя, email, сумму и ссылку.</li>
+            <li>Прескрининг резюме hh.ru и Авито Работа ДО платного открытия контакта: честный стаж с объединением пересекающихся интервалов работы и индекс «летуна».</li>
+            <li>Готовая карточка согласования кандидата для руководителя в Telegram («На интервью» / «Отказ») без входа в Битрикс24.</li>
+            <li>Проверка дублей через crm.duplicate.findbycomm перед созданием лида.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="bridge">
+      <h2 class="section-title">Двойной мост в Битрикс24: работает на любом тарифе</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="pill-dark">Режим A: Входящий вебхук REST</span>
+          <h3>С подпиской «BitrixGPT + Маркетплейс» или на коробке</h3>
+          <p>Перед созданием лида расширение проверяет телефон и email на дубли через <code>crm.duplicate.findbycomm</code>, склеивает обращения с hh.ru и Авито и создает чистую карточку в CRM напрямую из браузера.</p>
+        </div>
+        <div class="card">
+          <span class="pill-dark">Режим B: Без вебхуков и без Маркетплейса</span>
+          <h3>Для тарифов «Базовый» и «Стандартный» без подписки</h3>
+          <p>Если на портале не подключена платная подписка «BitrixGPT + Маркетплейс», расширение (1) автозаполняет поля прямо в открытой вкладке нового лида Битрикс24 и (2) скачивает готовый CSV (UTF-8 BOM, разделитель ;) для штатного импорта.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="safety-box">
+        <h2 class="section-title">Ноль фонового скрейпинга Авито и соответствие 152-ФЗ</h2>
+        <p>
+          В расширении принципиально отсутствуют фоновые скрипты (<code>content_scripts</code>) и автоматический парсинг вкладок Авито Мессенджера.
+          Разбор текста происходит локально в памяти вашего браузера и только по вашему явному действию (выделение текста + клик в контекстном меню или боковой панели).
+          Никакие переписки, резюме и персональные данные не отправляются на сторонние серверы: данные покидают браузер только в момент, когда вы сами нажимаете отправку на ваш собственный вебхук Битрикс24.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2 class="section-title">Понятные тарифы без скрытых списаний</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill-dark">Старт сразу после установки</span>
+          <h3>7 дней Pro-триал</h3>
+          <div class="price">0 руб.</div>
+          <ul>
+            <li>Все функции без ограничений на 7 дней</li>
+            <li>Без привязки банковской карты</li>
+            <li>Без регистрации аккаунта</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="pill-dark">Навсегда после триала</span>
+          <h3>Базовый (Free)</h3>
+          <div class="price">0 руб./мес</div>
+          <ul>
+            <li>До 10 проверок и отправок в день</li>
+            <li>Локальный парсинг выделенного текста</li>
+            <li>Экспорт в CSV и автозаполнение Б24</li>
+          </ul>
+        </div>
+
+        <div class="card card-accent">
+          <span class="pill-dark">Оплата на ИП: Т-Касса / ЮKassa 54-ФЗ</span>
+          <h3>PRO-ключ (B24GS1)</h3>
+          <div class="price">990 руб./мес</div>
+          <ul>
+            <li>Безлимитный клиппер, скоринг hh.ru и антидубль</li>
+            <li>Карточка согласования в Telegram и Антислив Директ</li>
+            <li>Офлайн-ключ ECDSA P-256 (СБП, МИР, чек 54-ФЗ)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>B24 Growth Suite (b24-crm-helper). Локальные инструменты для Битрикс24.</div>
+      <div>
+        <a href="./privacy.html">Политика конфиденциальности (152-ФЗ)</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
